@@ -160,7 +160,7 @@ class CustomerAccountsView extends StatelessWidget {
                               margin: const EdgeInsets.only(bottom: 10),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(15),
-                                color: MyColors.bg.withOpacity(0.7),
+                                color: MyColors.bg.withValues(alpha: 0.7),
                               ),
                               child: Column(
                                 children: [
@@ -250,7 +250,7 @@ class CustomerAccountsView extends StatelessWidget {
 
 class CustomerAccountItem extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   final bool isCustomerName;
   const CustomerAccountItem(
       {super.key,

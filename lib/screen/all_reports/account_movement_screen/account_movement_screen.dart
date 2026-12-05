@@ -385,7 +385,8 @@ class AccountMoveScreen extends StatelessWidget {
                         margin: const EdgeInsets.symmetric(horizontal: 40),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          color: MyColors.secondaryTextColor.withOpacity(0.3),
+                          color: MyColors.secondaryTextColor
+                              .withValues(alpha: 0.3),
                         ),
                         child: ListView.builder(
                           itemCount:
@@ -473,7 +474,7 @@ class EmptyCustomerAccountJournlsReport extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: MyColors.bg.withOpacity(0.3),
+          color: MyColors.bg.withValues(alpha: 0.3),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

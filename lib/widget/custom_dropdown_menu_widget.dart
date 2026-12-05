@@ -70,7 +70,7 @@ class _CustomDropDownMenuState extends State<CustomDropDownMenu> {
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(3),
                                     color: MyColors.secondaryTextColor
-                                        .withOpacity(0.7),
+                                        .withValues(alpha: 0.7),
                                   ),
                                 ),
                                 const SizedBox(width: 5),
@@ -125,7 +125,8 @@ class _CustomDropDownMenuState extends State<CustomDropDownMenu> {
                       height: 15,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(3),
-                        color: MyColors.secondaryTextColor.withOpacity(0.7),
+                        color:
+                            MyColors.secondaryTextColor.withValues(alpha: 0.7),
                       ),
                     ),
                     const SizedBox(width: 5),

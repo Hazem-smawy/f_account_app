@@ -79,7 +79,7 @@ class EmptyAccGroupsWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: MyColors.lessBlackColor.withOpacity(0.2),
+                        color: MyColors.lessBlackColor.withValues(alpha: 0.2),
                         width: 1,
                       )),
                   child: Text(

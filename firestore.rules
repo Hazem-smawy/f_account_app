@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Edited only in the Firebase console.
+    match /control/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // The app may record which phone opened it.
+    // It cannot change closed, message, or whatsapp.
+    match /devices/{deviceId} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['platform', 'model', 'lastSeen'])
+        && request.resource.data.platform is string
+        && request.resource.data.platform.size() < 40
+        && request.resource.data.model is string
+        && request.resource.data.model.size() < 120
+        && request.resource.data.lastSeen is timestamp;
+
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['platform', 'model', 'lastSeen'])
+        && request.resource.data.platform is string
+        && request.resource.data.platform.size() < 40
+        && request.resource.data.model is string
+        && request.resource.data.model.size() < 120
+        && request.resource.data.lastSeen is timestamp;
+
+      allow delete: if false;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import 'package:account_app/controller/journal_controller.dart';
 import 'package:account_app/models/customer_account.dart';
 import 'package:account_app/models/journal_model.dart';
 import 'package:account_app/service/database/customer_account_data.dart';
+import 'package:account_app/service/database/sitting_data.dart';
 import 'package:get/get.dart';
 
 class CustomerAccountController extends GetxController {
@@ -43,6 +44,7 @@ class CustomerAccountController extends GetxController {
   Future<CustomerAccount> createNewCusomerAccount(
       CustomerAccount customerAccount) async {
     var newCustomerAccount = await customerAccountData.create(customerAccount);
+    await SittingData().updateNewData(1);
 
     readAllCustomerAccounts();
     return newCustomerAccount;
@@ -56,6 +58,7 @@ class CustomerAccountController extends GetxController {
 
   Future<void> updateCustomerAccount(CustomerAccount customerAccount) async {
     await customerAccountData.updateCustomerAccount(customerAccount);
+    await SittingData().updateNewData(1);
 
     // final newCustomerAccount = allCustomerAccounts
     //     .firstWhere((element) => element.id == customerAccount.id);
@@ -74,6 +77,7 @@ class CustomerAccountController extends GetxController {
       journalController.deleteJournal(element);
     }
     customerAccountData.delete(id);
+    await SittingData().updateNewData(1);
     readAllCustomerAccounts();
   }
 }

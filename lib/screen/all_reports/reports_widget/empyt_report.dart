@@ -17,7 +17,7 @@ class EmptyReportListWidget extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: MyColors.bg.withOpacity(0.5),
+          color: MyColors.bg.withValues(alpha: 0.5),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

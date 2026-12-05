@@ -46,9 +46,6 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
           color: MyColors.bg,
         ),
         child: GetBuilder<CopyController>(builder: (contorller) {
-          if (contorller.googleUser == null) {
-            contorller.signIn();
-          }
           return Column(
             children: [
               AnimatedContainer(
@@ -168,14 +165,11 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
                                       }
                                     }
                                   }
-                                  if (contorller.driveApi != null &&
-                                      value == true) {
-                                    await sittingController
-                                        .toogleIsCopyOn(value);
-                                  } else {
-                                    await sittingController
-                                        .toogleIsCopyOn(value);
+                                  if (value && contorller.driveApi == null) {
+                                    return;
                                   }
+                                  await sittingController
+                                      .toogleIsCopyOn(value);
                                 }),
                           ),
                           const Spacer(),
@@ -193,7 +187,8 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               //borderRadius: BorderRadius.circular(10),
-                              color: MyColors.lessBlackColor.withOpacity(0.8),
+                              color: MyColors.lessBlackColor
+                                  .withValues(alpha: 0.8),
                             ),
                             child: const Center(
                               child: FaIcon(
@@ -216,7 +211,7 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
                                 margin: const EdgeInsets.only(
                                     right: 30, left: 40, top: 10),
                                 child: Text(
-                                  "سيقوم البرنامج بعمل نسخة إحتياطية كل يوم الساعة 12 منتصف الليل",
+                                  "سيقوم البرنامج بعمل نسخة إحتياطية تلقائياً كل ${getCopyEveryString(sittingController.every.value)} عند وجود بيانات جديدة",
                                   textAlign: TextAlign.right,
                                   style: MyTextStyles.body,
                                 ),
@@ -242,7 +237,7 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: MyColors.lessBlackColor.withOpacity(0.07),
+                        color: MyColors.lessBlackColor.withValues(alpha: 0.07),
                       ),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -301,11 +296,11 @@ class _GoogleDriveCopyWidgetState extends State<GoogleDriveCopyWidget> {
 
 class CustomDriveCopyBtnWidget extends StatelessWidget {
   final Color color;
-  final IconData icon;
+  final FaIconData icon;
   final String label;
   final String description;
   final VoidCallback action;
-  final IconData topIcon;
+  final FaIconData topIcon;
   const CustomDriveCopyBtnWidget(
       {super.key,
       required this.color,
@@ -322,7 +317,7 @@ class CustomDriveCopyBtnWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: MyColors.containerColor.withOpacity(0.5),
+        color: MyColors.containerColor.withValues(alpha: 0.5),
       ),
       child: Column(
         children: [
@@ -330,7 +325,7 @@ class CustomDriveCopyBtnWidget extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
-              color: color.withOpacity(0.08),
+              color: color.withValues(alpha: 0.08),
             ),
             child: FaIcon(
               topIcon,
@@ -377,7 +372,8 @@ class CustomDriveCopyBtnWidget extends StatelessWidget {
                               horizontal: 10, vertical: 10),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(18),
-                            color: MyColors.lessBlackColor.withOpacity(0.8),
+                            color:
+                                MyColors.lessBlackColor.withValues(alpha: 0.8),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,

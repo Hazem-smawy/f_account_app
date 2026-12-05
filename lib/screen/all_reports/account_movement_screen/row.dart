@@ -51,7 +51,7 @@ class AccountMoveRowWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
-          color: MyColors.bg.withOpacity(0.5),
+          color: MyColors.bg.withValues(alpha: 0.5),
         ),
         child: Row(
           children: [

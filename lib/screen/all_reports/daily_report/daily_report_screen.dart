@@ -17,7 +17,6 @@ import 'package:account_app/widget/custom_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:googleapis/photoslibrary/v1.dart';
 import 'package:intl/intl.dart' as date_formater;
 import 'package:open_file/open_file.dart';
 
@@ -175,7 +174,8 @@ class DailyReportScreen extends StatelessWidget {
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(7),
-                                          color: MyColors.bg.withOpacity(0.5),
+                                          color: MyColors.bg
+                                              .withValues(alpha: 0.5),
                                         ),
                                         child: Column(
                                           children: [

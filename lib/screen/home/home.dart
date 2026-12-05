@@ -133,8 +133,8 @@ class HomeScreen extends StatelessWidget {
                             height: 15,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(3),
-                              color:
-                                  MyColors.secondaryTextColor.withOpacity(0.7),
+                              color: MyColors.secondaryTextColor
+                                  .withValues(alpha: 0.7),
                             ),
                           ),
                           const SizedBox(width: 10),

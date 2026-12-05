@@ -12,6 +12,7 @@ import 'package:account_app/controller/new_account_controller.dart';
 import 'package:account_app/models/home_model.dart';
 import 'package:account_app/models/journal_model.dart';
 import 'package:account_app/screen/new_account/new_account.dart';
+import 'package:account_app/utility/curency_format.dart';
 import 'package:account_app/widget/custom_btns_widges.dart';
 import 'package:account_app/widget/error_widget.dart';
 import 'package:flutter/material.dart';
@@ -65,11 +66,11 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
     super.initState();
     if (widget.isEdditing) {
       detailsTextController.text = journalController.newJournal['details'];
-      final moneyStr = (journalController.newJournal['credit'] -
+      final double money = (journalController.newJournal['credit'] -
               journalController.newJournal['debit'])
           .abs()
-          .toString();
-      moneyTextController.text = moneyStr.substring(0, moneyStr.length - 2);
+          .toDouble();
+      moneyTextController.text = GlobalUtitlity.formatMoneyInput(number: money);
       _selectedDate =
           DateTime.parse(journalController.newJournal['registeredAt']);
       //details = journalController.newJournal['details'].split(',');
@@ -143,7 +144,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
                                 ),
                               ),
 
-                              const Icon(
+                              const FaIcon(
                                 FontAwesomeIcons.dollarSign,
                                 size: 18,
                                 color: MyColors.secondaryTextColor,
@@ -254,14 +255,16 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
                                         backgroundColor: Colors.white,
                                         expressionAnswerColor: Colors.black,
                                         onChanged: (answer, expression) {
+                                          final money = GlobalUtitlity
+                                              .moneyFromCalculator(answer);
                                           setState(
                                             () {
-                                              moneyTextController.text = answer;
+                                              moneyTextController.text = money;
                                               newAccountController.newAccount
                                                   .update(
                                                 'money',
-                                                (value) => answer,
-                                                ifAbsent: () => answer,
+                                                (value) => money,
+                                                ifAbsent: () => money,
                                               );
                                             },
                                           );
@@ -277,7 +280,7 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
                                         Icons.calculate_outlined,
                                         size: 22,
                                         color: MyColors.lessBlackColor
-                                            .withOpacity(0.8),
+                                            .withValues(alpha: 0.8),
                                       ),
                                     ),
                                   ),
@@ -378,8 +381,8 @@ class _NewRecordScreenState extends State<NewRecordScreen> {
                             padding: const EdgeInsets.only(top: 3),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color:
-                                  MyColors.secondaryTextColor.withOpacity(0.5),
+                              color: MyColors.secondaryTextColor
+                                  .withValues(alpha: 0.5),
                             ),
                             child: ListView.builder(
                               itemCount: details.length,

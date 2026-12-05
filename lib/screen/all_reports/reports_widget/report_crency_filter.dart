@@ -33,7 +33,7 @@ class ReportCurenyFilterWidget extends StatelessWidget {
               // topRight: Radius.circular(8),
               bottomLeft: Radius.circular(12),
               bottomRight: Radius.circular(12)),
-          color: MyColors.containerColor.withOpacity(0.4),
+          color: MyColors.containerColor.withValues(alpha: 0.4),
         ),
         child: SingleChildScrollView(
           reverse: true,

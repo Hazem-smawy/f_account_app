@@ -9,7 +9,7 @@ class CustomDialog {
       description, SnackPosition? snackPosition, bool isError) {
     Get.closeAllSnackbars();
     Get.rawSnackbar(
-      backgroundColor: MyColors.lessBlackColor.withOpacity(0.9),
+      backgroundColor: MyColors.lessBlackColor.withValues(alpha: 0.9),
       //duration: const Duration(seconds: 10),
       snackPosition: snackPosition ?? SnackPosition.TOP,
       messageText: Text(
@@ -147,7 +147,7 @@ class CustomDialog {
       radius: 15,
       titlePadding: const EdgeInsets.all(10),
       // custom: Center(child: CircularProgressIndicator()),
-      backgroundColor: MyColors.bg.withOpacity(0.7),
+      backgroundColor: MyColors.bg.withValues(alpha: 0.7),
       content: Container(
         constraints: BoxConstraints(
           maxHeight: Get.height / 5,

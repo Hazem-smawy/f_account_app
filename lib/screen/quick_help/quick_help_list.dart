@@ -39,7 +39,7 @@ class _JournalListWidgetState extends State<JournalListWidget> {
               width: double.infinity,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: MyColors.bg.withOpacity(0.5),
+                color: MyColors.bg.withValues(alpha: 0.5),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -107,7 +107,7 @@ class _JournalListWidgetState extends State<JournalListWidget> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(7),
-                      color: MyColors.bg.withOpacity(0.5),
+                      color: MyColors.bg.withValues(alpha: 0.5),
                     ),
                     child: Row(
                       children: [

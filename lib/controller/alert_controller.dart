@@ -1,4 +1,5 @@
 import 'package:account_app/models/alert_model.dart';
+import 'package:account_app/service/auto_backup_service.dart';
 import 'package:account_app/service/database/alert_data.dart';
 import 'package:account_app/widget/custom_dialog.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -8,8 +9,8 @@ import 'package:timezone/timezone.dart' as time_zone;
 import '../service/database/sitting_data.dart';
 
 class AlertController extends GetxController {
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin get flutterLocalNotificationsPlugin =>
+      AutoBackupService.notificationsPlugin;
   AlertData alertData = AlertData();
   final newAlerts = <AlertModel>[].obs;
   final oldAlerts = <AlertModel>[].obs;
@@ -48,31 +49,27 @@ class AlertController extends GetxController {
       createdAt: DateTime.now(),
     );
 
-    await alertData.create(alert);
+    final createdAlert = await alertData.create(alert);
+    final alertId = createdAlert?.id ?? 0;
 
     CustomDialog.customSnackBar(
         'تم إضافة التنبية بنجاح', SnackPosition.BOTTOM, false);
 
     await readAllAlerts();
     try {
-      flutterLocalNotificationsPlugin.zonedSchedule(
-          alert.id ?? 0,
+      await AutoBackupService.requestNotificationPermission();
+      await flutterLocalNotificationsPlugin.zonedSchedule(
+          alertId,
           newAlert['name'],
           newAlert['note'] ?? "",
-          time_zone.TZDateTime.from(
-              DateTime.parse(newAlert['date'] ??
-                  DateTime.now()
-                      .add(const Duration(days: 1))
-                      .toIso8601String()),
-              time_zone.UTC),
+          time_zone.TZDateTime.from(alert.date.toUtc(), time_zone.UTC),
           const NotificationDetails(
             android: AndroidNotificationDetails(
                 "coding is the life", "android channal service",
                 ongoing: false, icon: "logo"),
+            iOS: DarwinNotificationDetails(),
           ),
-          androidScheduleMode: AndroidScheduleMode.alarmClock,
-          uiLocalNotificationDateInterpretation:
-              UILocalNotificationDateInterpretation.absoluteTime);
+          androidScheduleMode: AndroidScheduleMode.alarmClock);
     } catch (e) {
       CustomDialog.customSnackBar(
           "لايمكن إستخدام الوقت الحالي", SnackPosition.BOTTOM, true);
@@ -90,9 +87,10 @@ class AlertController extends GetxController {
     await alertData.updateAlert(alertModel);
     await readAllAlerts();
     try {
+      await AutoBackupService.initNotifications();
       await flutterLocalNotificationsPlugin.cancel(alertModel.id ?? 0);
     } catch (e) {
-      //print(e);
+      // Ignore cancel failures if no notification was scheduled.
     }
 
     SittingData sittingData = SittingData();
@@ -101,7 +99,12 @@ class AlertController extends GetxController {
 
   Future<void> deleteAlert(int id) async {
     await alertData.delete(id);
+    try {
+      await AutoBackupService.initNotifications();
+      await flutterLocalNotificationsPlugin.cancel(id);
+    } catch (_) {}
     await readAllAlerts();
+    await SittingData().updateNewData(1);
     CustomDialog.customSnackBar(
         'تم حذف التنبية بنجاح', SnackPosition.BOTTOM, false);
   }

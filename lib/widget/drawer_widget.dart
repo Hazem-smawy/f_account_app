@@ -141,7 +141,8 @@ class MyDrawerView extends StatelessWidget {
                       //  padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          color: MyColors.lessBlackColor.withOpacity(0.1)),
+                          color:
+                              MyColors.lessBlackColor.withValues(alpha: 0.1)),
                       child: Column(
                         children: [
                           DrawerItemWidget(
@@ -230,7 +231,8 @@ class MyDrawerView extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 5),
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
-                            color: MyColors.lessBlackColor.withOpacity(0.1)),
+                            color:
+                                MyColors.lessBlackColor.withValues(alpha: 0.1)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
@@ -304,7 +306,7 @@ class MyDrawerView extends StatelessWidget {
                     DrawerItemWidget(
                       onPress: () =>
                           Get.bottomSheet(const ContactAndSupportsScreen()),
-                      icon: Icons.message,
+                      icon: const FaIconData(Icons.message),
                       title: 'مقترحات',
                     ),
                     DrawerItemWidget(
@@ -325,7 +327,7 @@ class MyDrawerView extends StatelessWidget {
 
 class ShortCutCopyWidget extends StatelessWidget {
   final VoidCallback actoin;
-  final IconData icon;
+  final FaIconData icon;
   const ShortCutCopyWidget(
       {super.key, required this.actoin, required this.icon});
 
@@ -361,7 +363,7 @@ class ShortCutCopyWidget extends StatelessWidget {
 }
 
 class DrawerItemWidget extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String title;
   final VoidCallback? onPress;
   const DrawerItemWidget({
@@ -390,7 +392,7 @@ class DrawerItemWidget extends StatelessWidget {
       trailing: FaIcon(
         icon,
         size: 20,
-        color: MyColors.blackColor.withOpacity(0.8),
+        color: MyColors.blackColor.withValues(alpha: 0.8),
       ),
     );
   }

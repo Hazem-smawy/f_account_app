@@ -142,7 +142,7 @@ class AccGroupCurencyListWidget extends StatelessWidget {
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: MyColors.containerColor.withOpacity(0.7),
+        color: MyColors.containerColor.withValues(alpha: 0.7),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -176,7 +176,7 @@ class AccGroupCurencyListWidget extends StatelessWidget {
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: MyColors.lessBlackColor.withOpacity(0.9),
+                color: MyColors.lessBlackColor.withValues(alpha: 0.9),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -221,7 +221,7 @@ class AccGroupReportListItemWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: MyColors.containerColor.withOpacity(0.7),
+          color: MyColors.containerColor.withValues(alpha: 0.7),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -260,7 +260,7 @@ class EmptyCustomerAccountReport extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: MyColors.bg.withOpacity(0.3),
+          color: MyColors.bg.withValues(alpha: 0.3),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

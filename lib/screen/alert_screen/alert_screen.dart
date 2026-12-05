@@ -173,7 +173,7 @@ class AlertScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const FaIcon(
+            const Icon(
               Icons.alarm_off,
               size: 50,
               color: MyColors.lessBlackColor,
@@ -280,7 +280,8 @@ class AlertItemWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 color: isNew
-                    ? const Color.fromARGB(225, 52, 155, 18).withOpacity(0.8)
+                    ? const Color.fromARGB(225, 52, 155, 18)
+                        .withValues(alpha: 0.8)
                     : Colors.red[400],
               ),
               child: Center(

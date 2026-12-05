@@ -88,7 +88,7 @@ class DetialInfoSheet extends StatelessWidget {
                           color: MyColors.containerColor,
                           child: FaIcon(
                             FontAwesomeIcons.solidTrashCan,
-                            color: Colors.red.withOpacity(0.7),
+                            color: Colors.red.withValues(alpha: 0.7),
                             size: 20,
                           ),
                         ),
@@ -158,7 +158,7 @@ class DetialInfoSheet extends StatelessWidget {
                   style: MyTextStyles.title2,
                 ),
                 const Spacer(),
-                const FaIcon(Icons.more_vert_rounded),
+                const Icon(Icons.more_vert_rounded),
                 const SizedBox(
                   width: 10,
                 ),
@@ -315,7 +315,7 @@ class DetialInfoSheet extends StatelessWidget {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
-                            color: MyColors.bg.withOpacity(0.7),
+                            color: MyColors.bg.withValues(alpha: 0.7),
                           ),
                           child: Text(
                             detailsRows.details,
@@ -370,7 +370,7 @@ class DetialInfoSheet extends StatelessWidget {
 
 class InfoTitleWidget extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   const InfoTitleWidget({
     super.key,
     required this.title,

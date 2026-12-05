@@ -8,7 +8,7 @@ import '../../constant/colors.dart';
 import '../../controller/curency_controller.dart';
 
 class DetailsSammaryWidget extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String title;
   final String subTitle;
   final Color color;

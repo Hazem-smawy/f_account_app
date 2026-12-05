@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class MyColors {
   static const Color blackColor = Color(0xff1b1b1b);
-  static Color shadowColor = const Color(0xff1b1b1b).withOpacity(0.08);
+  static Color shadowColor = const Color(0xff1b1b1b).withValues(alpha: 0.08);
   static const Color lessBlackColor = Color(0xff242D33);
   static const Color primaryColor = Colors.green;
   static const Color blueColor = Color(0xff10101B);

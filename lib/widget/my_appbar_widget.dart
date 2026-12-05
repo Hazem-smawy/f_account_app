@@ -97,7 +97,7 @@ class MyAppBarWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       color: MyColors.lessBlackColor,
                     ),
-                    child: const FaIcon(Icons.access_alarms_outlined,
+                    child: const Icon(Icons.access_alarms_outlined,
                         size: 20, color: MyColors.containerColor),
                   ),
                   if (alertController.newAlerts.isNotEmpty)
@@ -190,7 +190,7 @@ class AccGroupCurencyListWidget extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: MyColors.containerColor.withOpacity(0.7),
+        color: MyColors.containerColor.withValues(alpha: 0.7),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -251,7 +251,7 @@ class AccGroupCurencyListWidget extends StatelessWidget {
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: MyColors.lessBlackColor.withOpacity(0.9),
+                color: MyColors.lessBlackColor.withValues(alpha: 0.9),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -290,8 +290,8 @@ class AccGroupCurencyListItemWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: !accGroup.status || !(curency?.status ?? true)
-            ? MyColors.blackColor.withOpacity(0.1)
-            : MyColors.containerColor.withOpacity(0.7),
+            ? MyColors.blackColor.withValues(alpha: 0.1)
+            : MyColors.containerColor.withValues(alpha: 0.7),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

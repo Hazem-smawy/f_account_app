@@ -11,9 +11,9 @@ import '../../widget/custom_dialog.dart';
 
 class SelectContactWidget extends StatelessWidget {
   SelectContactWidget({super.key, required this.action});
-  Function(String contactName, String contactNumber) action;
+  final Function(String contactName, String contactNumber) action;
 
-  SelectContactController selectContactController =
+  final SelectContactController selectContactController =
       Get.put(SelectContactController());
 
   Future<void> _askContactPermissions() async {
@@ -23,8 +23,10 @@ class SelectContactWidget extends StatelessWidget {
           await selectContactController.contactPicker.selectContact();
       if (contact != null) {
         selectContactController.contact = contact;
-        action(contact.fullName ?? "", contact.phoneNumbers?.first ?? "");
-        contact.phoneNumbers?.first ?? "";
+        final phone = (contact.phoneNumbers?.isNotEmpty ?? false)
+            ? contact.phoneNumbers!.first
+            : "";
+        action(contact.fullName ?? "", phone);
       }
     } else {
       _handleInvalidPermissions(permissionStatus);
@@ -42,13 +44,13 @@ class SelectContactWidget extends StatelessWidget {
     }
   }
 
-  // ignore: unused_element
   void _handleInvalidPermissions(PermissionStatus permissionStatus) {
     if (permissionStatus == PermissionStatus.denied) {
-      CustomDialog.customSnackBar('hello', SnackPosition.TOP, true);
+      CustomDialog.customSnackBar(
+          'لم يتم منح إذن الوصول إلى جهات الاتصال', SnackPosition.TOP, true);
     } else if (permissionStatus == PermissionStatus.permanentlyDenied) {
       CustomDialog.customSnackBar(
-        'Contact data not available on device',
+        'الرجاء تفعيل إذن جهات الاتصال من إعدادات الجهاز',
         SnackPosition.TOP,
         true,
       );
@@ -69,7 +71,7 @@ class SelectContactWidget extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: MyColors.secondaryTextColor.withOpacity(0.2),
+            color: MyColors.secondaryTextColor.withValues(alpha: 0.2),
           ),
           // color: MyColors.containerColor,
         ),

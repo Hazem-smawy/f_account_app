@@ -131,7 +131,7 @@ class _MyEntroScreenState extends State<MyEntroScreen> {
                                     borderRadius: BorderRadius.circular(12),
                                     color:
                                         const Color.fromARGB(255, 64, 203, 143)
-                                            .withOpacity(0.7),
+                                            .withValues(alpha: 0.7),
                                   ),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,

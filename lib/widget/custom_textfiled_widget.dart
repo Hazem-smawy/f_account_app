@@ -2,6 +2,7 @@ import 'package:account_app/constant/colors.dart';
 import 'package:account_app/constant/sizes.dart';
 import 'package:account_app/constant/text_styles.dart';
 import 'package:account_app/controller/error_controller.dart';
+import 'package:account_app/utility/curency_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -221,7 +222,7 @@ class _CustomCurencyFieldWidgetState extends State<CustomCurencyFieldWidget> {
           NumericTextFormatter(),
           LengthLimitingTextInputFormatter(20),
         ],
-        keyboardType: TextInputType.number,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textAlign: TextAlign.right,
         textDirection: TextDirection.ltr,
         style: MyTextStyles.subTitle
@@ -248,27 +249,89 @@ class _CustomCurencyFieldWidgetState extends State<CustomCurencyFieldWidget> {
   }
 }
 
+/// Formats money input as "1,234.56": digits, thousands separators and at
+/// most [GlobalUtitlity.moneyDecimalDigits] decimal places.
 class NumericTextFormatter extends TextInputFormatter {
+  static const _easternDigits = '٠١٢٣٤٥٦٧٨٩';
+  static const _persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    if (newValue.text.isEmpty) {
-      return newValue.copyWith(text: '');
-    } else if (newValue.text.compareTo(oldValue.text) != 0) {
-      final int selectionIndexFromTheRight =
-          newValue.text.length - newValue.selection.end;
-      var value = newValue.text;
-      if (newValue.text.length > 2) {
-        value = value.replaceAll(RegExp(r'\D'), '');
-        value = value.replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), ',');
-      }
-      return TextEditingValue(
-        text: value,
-        selection: TextSelection.collapsed(
-            offset: value.length - selectionIndexFromTheRight),
-      );
-    } else {
-      return newValue;
+    if (newValue.text == oldValue.text) return newValue;
+
+    final initialCursor = newValue.selection.isValid
+        ? newValue.selection.end.clamp(0, newValue.text.length)
+        : newValue.text.length;
+
+    var text = newValue.text;
+    var cursor = initialCursor;
+    // Keyboards with a decimal comma send ',' for the decimal key.
+    final typedOneChar = text.length == oldValue.text.length + 1 && cursor > 0;
+    if (typedOneChar && text[cursor - 1] == ',' && !_hasDecimalPoint(text)) {
+      text = text.replaceRange(cursor - 1, cursor, '.');
     }
+    // Backspace over a thousands separator removes the digit before it.
+    final deletedOneChar = text.length == oldValue.text.length - 1 &&
+        cursor > 0 &&
+        cursor < oldValue.text.length &&
+        oldValue.text[cursor] == ',';
+    if (deletedOneChar) {
+      text = text.replaceRange(cursor - 1, cursor, '');
+      cursor--;
+    }
+
+    final clean = _normalize(text);
+    final significantAfterCursor = _normalize(text.substring(cursor)).length;
+
+    final dot = clean.indexOf('.');
+    if (dot != -1 && clean.indexOf('.', dot + 1) != -1) return oldValue;
+
+    var intPart = dot == -1 ? clean : clean.substring(0, dot);
+    var decPart = dot == -1 ? '' : clean.substring(dot + 1);
+    if (decPart.length > GlobalUtitlity.moneyDecimalDigits) {
+      decPart = decPart.substring(0, GlobalUtitlity.moneyDecimalDigits);
+    }
+    intPart = intPart.replaceFirst(RegExp(r'^0+(?=\d)'), '');
+    if (intPart.isEmpty) {
+      if (dot == -1) return const TextEditingValue();
+      intPart = '0';
+    }
+
+    final grouped = intPart.replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), ',');
+    final formatted = dot == -1 ? grouped : '$grouped.$decPart';
+
+    var offset = formatted.length;
+    var remaining = significantAfterCursor;
+    while (offset > 0 && remaining > 0) {
+      offset--;
+      if (formatted[offset] != ',') remaining--;
+    }
+
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: offset),
+    );
+  }
+
+  static bool _hasDecimalPoint(String text) =>
+      text.contains('.') || text.contains('٫');
+
+  static String _normalize(String text) {
+    final buffer = StringBuffer();
+    for (final char in text.split('')) {
+      final eastern = _easternDigits.indexOf(char);
+      final persian = _persianDigits.indexOf(char);
+      if (eastern != -1) {
+        buffer.write(eastern);
+      } else if (persian != -1) {
+        buffer.write(persian);
+      } else if (char == '٫') {
+        buffer.write('.');
+      } else if (RegExp(r'[0-9.]').hasMatch(char)) {
+        buffer.write(char);
+      }
+    }
+    return buffer.toString();
   }
 }

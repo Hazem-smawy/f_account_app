@@ -1,5 +1,6 @@
 import 'dart:io' as io;
 
+import 'package:account_app/firebase_options.dart';
 import 'package:account_app/service/http_service/google_drive_data_auth.dart';
 import 'package:account_app/widget/custom_dialog.dart';
 import 'package:flutter/foundation.dart';
@@ -8,8 +9,19 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 
 class GoogleDriveAppData {
+  /// Returns false on iOS when no OAuth `CLIENT_ID` has been configured in
+  /// `GoogleService-Info.plist` / `DefaultFirebaseOptions.ios.iosClientId`.
+  static bool get isConfigured {
+    if (io.Platform.isIOS) {
+      final id = DefaultFirebaseOptions.ios.iosClientId;
+      return id != null && id.isNotEmpty;
+    }
+    return true;
+  }
+
   /// sign in with google
   GoogleSignIn googleSignIn = GoogleSignIn(
+    clientId: io.Platform.isIOS ? DefaultFirebaseOptions.ios.iosClientId : null,
     scopes: [
       drive.DriveApi.driveAppdataScope,
     ],
@@ -21,6 +33,11 @@ class GoogleDriveAppData {
   }
 
   Future<GoogleSignInAccount?> signInGoogle() async {
+    if (!isConfigured) {
+      debugPrint(
+          'Google Sign-In on iOS is not configured: missing CLIENT_ID in GoogleService-Info.plist');
+      return null;
+    }
     GoogleSignInAccount? googleUser;
     try {
       googleUser =
@@ -33,6 +50,7 @@ class GoogleDriveAppData {
 
   ///sign out from google
   Future<void> signOut() async {
+    if (!isConfigured) return;
     await googleSignIn.signOut();
   }
 

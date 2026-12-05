@@ -24,7 +24,7 @@ class AboutAppScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: MyColors.containerSecondColor.withOpacity(0.5),
+                  color: MyColors.containerSecondColor.withValues(alpha: 0.5),
                 ),
                 child: Column(
                   children: [
@@ -70,7 +70,7 @@ class AboutAppScreen extends StatelessWidget {
                 margin: const EdgeInsets.only(top: 5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: Colors.green.withOpacity(0.1),
+                  color: Colors.green.withValues(alpha: 0.1),
                 ),
                 child: Text(
                   'كل العمليات التالية تستطيع تنفيذها من الأ عدادات او من الشريط العلوي للتطبيق او من قائمة المساعدة السريعة',
@@ -119,7 +119,7 @@ class AboutAppScreen extends StatelessWidget {
       margin: const EdgeInsets.only(top: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: MyColors.bg.withOpacity(0.5),
+        color: MyColors.bg.withValues(alpha: 0.5),
       ),
       child: Text(title,
           textAlign: TextAlign.right,

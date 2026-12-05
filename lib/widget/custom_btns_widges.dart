@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class CustomBackBtnWidget extends StatelessWidget {
   final String title;
-  final IconData? icon;
+  final FaIconData? icon;
   final VoidCallback? action;
   final VoidCallback? shareAction;
   const CustomBackBtnWidget({
@@ -101,7 +101,7 @@ class CustomDeleteBtnWidget extends StatelessWidget {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
           elevation: 0,
-          backgroundColor: Colors.red.withOpacity(0.15),
+          backgroundColor: Colors.red.withValues(alpha: 0.15),
           minimumSize: const Size.fromHeight(50),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
@@ -173,9 +173,9 @@ class CustomBtnWidget extends StatelessWidget {
 
 class CustomCopyBtnWidget extends StatelessWidget {
   final Color color;
-  final IconData icon;
+  final FaIconData icon;
   final String label;
-  final IconData topIcon;
+  final FaIconData topIcon;
   // ignore: prefer_typing_uninitialized_variables
   final description;
   final VoidCallback action;
@@ -195,7 +195,7 @@ class CustomCopyBtnWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: MyColors.containerColor.withOpacity(0.5),
+        color: MyColors.containerColor.withValues(alpha: 0.5),
       ),
       child: Column(
         children: [
@@ -203,7 +203,7 @@ class CustomCopyBtnWidget extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
-              color: color.withOpacity(0.08),
+              color: color.withValues(alpha: 0.08),
             ),
             child: FaIcon(
               topIcon,

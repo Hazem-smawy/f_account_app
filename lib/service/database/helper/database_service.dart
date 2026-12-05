@@ -14,14 +14,21 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
 
 class DatabaseService {
-  Database? _database;
+  static Database? _database;
 
   Future<Database> get database async {
-    if (_database != null) {
+    if (_database != null && _database!.isOpen) {
       return _database!;
     }
     _database = await _initialize();
     return _database!;
+  }
+
+  Future<void> closeDatabase() async {
+    if (_database != null && _database!.isOpen) {
+      await _database!.close();
+    }
+    _database = null;
   }
 
   Future<String> get fullPath async {

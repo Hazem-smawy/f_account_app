@@ -46,7 +46,7 @@ class DetailsShareSheetWidget extends StatelessWidget {
 
             TitleWidget(
               title: 'مشاركة',
-              icon: Icons.share_outlined,
+              icon: const FaIconData(Icons.share_outlined),
               action: () async {
                 shareAction();
               },
@@ -75,7 +75,7 @@ class DetailsShareSheetWidget extends StatelessWidget {
 
             TitleWidget(
               title: 'إتصال',
-              icon: Icons.phone_enabled_outlined,
+              icon: const FaIconData(Icons.phone_enabled_outlined),
               action: () async {
                 final Uri phoneUri = Uri(scheme: "tel", path: customerPhone);
                 try {
@@ -97,7 +97,7 @@ class DetailsShareSheetWidget extends StatelessWidget {
 class TitleWidget extends StatelessWidget {
   final VoidCallback action;
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   const TitleWidget({
     super.key,
     required this.title,

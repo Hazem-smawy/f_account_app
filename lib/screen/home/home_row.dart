@@ -9,7 +9,7 @@ import 'package:account_app/widget/custom_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart' as intl;
+import 'package:account_app/utility/curency_format.dart';
 
 class HomeRowView extends StatelessWidget {
   final HomeModel homeModel;
@@ -27,7 +27,7 @@ class HomeRowView extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: (!status || !homeModel.caStatus || !homeModel.cacStatus)
-            ? MyColors.secondaryTextColor.withOpacity(0.1)
+            ? MyColors.secondaryTextColor.withValues(alpha: 0.1)
             : MyColors.bg,
         // boxShadow: [myShadow.blackShadow],
       ),
@@ -56,8 +56,8 @@ class HomeRowView extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  intl.NumberFormat.currency(symbol: '', decimalDigits: 1)
-                      .format(
+                  GlobalUtitlity.formatNumberDouble(
+                      number:
                           (homeModel.totalCredit - homeModel.totalDebit).abs()),
                   textAlign: TextAlign.left,
                   style: MyTextStyles.title2.copyWith(
@@ -71,7 +71,7 @@ class HomeRowView extends StatelessWidget {
             ),
             const SizedBox(width: 5),
             CircleAvatar(
-              backgroundColor: MyColors.lessBlackColor.withOpacity(0.9),
+              backgroundColor: MyColors.lessBlackColor.withValues(alpha: 0.9),
               radius: 13,
               child: Padding(
                 padding: const EdgeInsets.all(3),
@@ -110,7 +110,7 @@ class HomeRowView extends StatelessWidget {
                 child: FaIcon(
                   FontAwesomeIcons.circleXmark,
                   size: 20,
-                  color: MyColors.creditColor.withOpacity(0.4),
+                  color: MyColors.creditColor.withValues(alpha: 0.4),
                 ),
               ),
             if (status && homeModel.caStatus && homeModel.cacStatus)

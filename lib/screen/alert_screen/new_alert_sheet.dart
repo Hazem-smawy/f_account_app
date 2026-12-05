@@ -48,7 +48,7 @@ class _NewAlertSheetState extends State<NewAlertSheet> {
           const SizedBox(
             height: 10,
           ),
-          const FaIcon(
+          const Icon(
             Icons.alarm,
             size: 50,
             color: MyColors.secondaryTextColor,

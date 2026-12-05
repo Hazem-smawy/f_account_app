@@ -5,6 +5,7 @@ import 'package:account_app/controller/alert_controller.dart';
 import 'package:account_app/controller/customer_account_controller.dart';
 import 'package:account_app/controller/sitting_controller.dart';
 import 'package:account_app/main.dart';
+import 'package:account_app/service/auto_backup_service.dart';
 import 'package:account_app/service/database/helper/database_service.dart';
 import 'package:account_app/service/http_service/google_drive_service.dart';
 import 'package:account_app/widget/custom_dialog.dart';
@@ -41,15 +42,19 @@ class CopyController extends GetxController {
       CustomDialog.loadingProgress();
       String path = await databaseService.fullPath;
 
-      await googleDriveAppData.uploadDriveFile(
+      final uploaded = await googleDriveAppData.uploadDriveFile(
         driveApi: driveApi!,
         file: io.File(path),
       );
       Get.back();
+      if (uploaded == null) {
+        CustomDialog.customSnackBar("حدث خطأ", SnackPosition.BOTTOM, true);
+        return;
+      }
       CustomDialog.customSnackBar(
           "تم حفظ النسخة بنجاح", SnackPosition.BOTTOM, false);
-      SittingData sittingData = SittingData();
-      await sittingData.updateNewData(1);
+      await SittingData().updateNewData(0);
+      await AutoBackupService.markBackupDone();
     }
   }
 
@@ -64,13 +69,17 @@ class CopyController extends GetxController {
 
         List<File>? files =
             await googleDriveAppData.getAllDriveFiles(driveApi!);
-        if (files != null) {
-          File file = files.reduce((currentLatest, element) =>
-              element.modifiedTime!.isAfter(currentLatest.modifiedTime!)
-                  ? element
-                  : currentLatest);
+        if (files != null && files.isNotEmpty) {
+          File file = files.reduce((currentLatest, element) {
+            final a = element.modifiedTime;
+            final b = currentLatest.modifiedTime;
+            if (a == null) return currentLatest;
+            if (b == null) return element;
+            return a.isAfter(b) ? element : currentLatest;
+          });
 
           String path = await databaseService.fullPath;
+          await databaseService.closeDatabase();
 
           io.File? result = await googleDriveAppData.restoreDriveFile(
               driveApi: driveApi!, driveFile: file, targetLocalPath: path);
@@ -104,6 +113,7 @@ class CopyController extends GetxController {
     CustomDialog.loadingProgress();
     try {
       String path = await databaseService.fullPath;
+      await databaseService.closeDatabase();
 
       await googleDriveAppData.restoreDriveFile(
           driveApi: driveApi!, driveFile: file, targetLocalPath: path);
@@ -162,6 +172,13 @@ class CopyController extends GetxController {
   }
 
   Future<void> signIn() async {
+    if (!GoogleDriveAppData.isConfigured) {
+      CustomDialog.customSnackBar(
+          "تسجيل الدخول بجوجل غير مهيأ على iOS (CLIENT_ID مفقود)",
+          SnackPosition.TOP,
+          true);
+      return;
+    }
     if (googleUser == null) {
       googleUser = await googleDriveAppData.signInGoogle();
 
@@ -198,9 +215,8 @@ class CopyController extends GetxController {
   // folders
   Future<bool> requestPermission() async {
     var androidInfo = await DeviceInfoPlugin().androidInfo;
-    var release = int.parse(androidInfo.version.release);
     per.Permission permission;
-    if (release < 11) {
+    if (androidInfo.version.sdkInt < 30) {
       permission = per.Permission.storage;
     } else {
       permission = per.Permission.manageExternalStorage;
@@ -228,11 +244,10 @@ class CopyController extends GetxController {
                 '$path/E-smart/database_copy/account_app${DateTime.now().millisecondsSinceEpoch}.db')
             .create(recursive: true);
 
-        copyDatabaseToFolder(file.path).then((value) {
-          Get.back();
-          CustomDialog.customSnackBar(
-              "تم الحفظ بنجاح في ${file.path}", SnackPosition.BOTTOM, false);
-        });
+        await copyDatabaseToFolder(file.path);
+        Get.back();
+        CustomDialog.customSnackBar(
+            "تم الحفظ بنجاح في ${file.path}", SnackPosition.BOTTOM, false);
         //  }
       } catch (e) {
         Get.back();
@@ -258,8 +273,8 @@ class CopyController extends GetxController {
     if (res.last == 'db') {
       String path = await databaseService.fullPath;
 
+      await databaseService.closeDatabase();
       await deleteDatabase(path);
-      io.File(path).openWrite();
       io.File file = await io.File(selectedFolderPath).copy(path);
 
       return file;
@@ -335,7 +350,7 @@ class CopyController extends GetxController {
       io.File targetDatabase = io.File(targetPath);
 
       try {
-        targetDatabase.writeAsBytes(bytes);
+        await targetDatabase.writeAsBytes(bytes);
       } catch (e) {
         CustomDialog.customSnackBar("حدث خطأ", SnackPosition.BOTTOM, true);
       }
@@ -359,10 +374,9 @@ class CopyController extends GetxController {
   Future<void> copyDatabaseFromFolderIos(String selectedFolderPath) async {
     String databasePath = await databaseService.fullPath;
 
+    await databaseService.closeDatabase();
     await deleteDatabase(databasePath);
-    //await DatabaseService.instance.database.obs;
-    io.File(databasePath).openWrite();
-    io.File(selectedFolderPath).copy(databasePath);
+    await io.File(selectedFolderPath).copy(databasePath);
   }
 
   Future<bool> openDatabaseFileIos() async {

@@ -33,7 +33,7 @@ class HomeReportsScreen extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(13),
-                  color: MyColors.containerSecondColor.withOpacity(0.5),
+                  color: MyColors.containerSecondColor.withValues(alpha: 0.5),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -160,42 +160,48 @@ class HomeReportsScreen extends StatelessWidget {
                   //  color: MyColors.bg,
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        Get.to(() => SettingScreen());
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: MyColors.lessBlackColor,
-                        ),
-                        child: const FaIcon(
-                          FontAwesomeIcons.gear,
-                          size: 15,
-                          color: MyColors.bg,
+                    Material(
+                      color: MyColors.lessBlackColor,
+                      shape: const CircleBorder(),
+                      elevation: 1,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          Get.to(() => SettingScreen());
+                        },
+                        child: const SizedBox(
+                          width: 46,
+                          height: 46,
+                          child: Center(
+                            child: FaIcon(
+                              FontAwesomeIcons.gear,
+                              size: 18,
+                              color: MyColors.bg,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                    const Spacer(),
-                    HomeReportFooterWidget(
-                      title: "كل الحسابات",
-                      icon: FontAwesomeIcons.fileCircleCheck,
-                      action: () {
-                        Get.to(() => CustomerAccountsView());
-                      },
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: HomeReportFooterWidget(
+                        title: "كل الحسابات",
+                        icon: FontAwesomeIcons.fileCircleCheck,
+                        action: () {
+                          Get.to(() => CustomerAccountsView());
+                        },
+                      ),
                     ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    HomeReportFooterWidget(
-                      title: "كل العملا ت",
-                      icon: FontAwesomeIcons.dollarSign,
-                      action: () {
-                        Get.to(() => CurencySettingScreen());
-                      },
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: HomeReportFooterWidget(
+                        title: "كل العملات",
+                        icon: FontAwesomeIcons.dollarSign,
+                        action: () {
+                          Get.to(() => CurencySettingScreen());
+                        },
+                      ),
                     ),
                   ],
                 ),
@@ -244,7 +250,7 @@ class ReportItemWidget extends StatelessWidget {
             const SizedBox(
               width: 5,
             ),
-            const FaIcon(
+            const Icon(
               Icons.file_open_outlined,
               color: MyColors.secondaryTextColor,
               size: 15,
@@ -258,7 +264,7 @@ class ReportItemWidget extends StatelessWidget {
 
 class HomeReportFooterWidget extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback action;
   const HomeReportFooterWidget({
     Key? key,
@@ -269,32 +275,40 @@ class HomeReportFooterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => action(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          color: MyColors.lessBlackColor,
-        ),
-        child: Row(
-          children: [
-            Text(
-              title,
-              style: MyTextStyles.subTitle.copyWith(
-                color: MyColors.containerColor,
-                fontWeight: FontWeight.normal,
-              ),
+    return Material(
+      color: MyColors.lessBlackColor,
+      borderRadius: BorderRadius.circular(23),
+      elevation: 1,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(23),
+        onTap: action,
+        child: SizedBox(
+          height: 46,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: MyTextStyles.subTitle.copyWith(
+                      color: MyColors.containerColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FaIcon(
+                  icon,
+                  color: MyColors.containerColor,
+                  size: 17,
+                ),
+              ],
             ),
-            const SizedBox(
-              width: 10,
-            ),
-            FaIcon(
-              icon,
-              color: MyColors.containerColor,
-              size: 15,
-            ),
-          ],
+          ),
         ),
       ),
     );

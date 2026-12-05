@@ -21,7 +21,7 @@ class CurencyShowWidget extends StatelessWidget {
         margin: const EdgeInsets.only(top: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          color: MyColors.containerColor.withOpacity(0.5),
+          color: MyColors.containerColor.withValues(alpha: 0.5),
         ),
         child: SingleChildScrollView(
           reverse: true,

@@ -29,7 +29,7 @@ class AccountMovementAccGroupListWidget extends StatelessWidget {
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: MyColors.containerColor.withOpacity(0.7),
+        color: MyColors.containerColor.withValues(alpha: 0.7),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -78,7 +78,7 @@ class AccountMovementAccGroupListItemWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: MyColors.containerColor.withOpacity(0.7),
+          color: MyColors.containerColor.withValues(alpha: 0.7),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

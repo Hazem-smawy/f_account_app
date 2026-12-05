@@ -54,23 +54,21 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCEhzTPbiuFZkRz3z1waJY0SNbIm0226T4',
-    appId: '1:1072215642725:android:46f17e2c146116598fec8c',
+    appId: '1:1072215642725:android:a9eaa5edc9c1b1c88fec8c',
     messagingSenderId: '1072215642725',
     projectId: 'account-app-396414',
-    storageBucket: 'account-app-396414.appspot.com',
+    storageBucket: 'account-app-396414.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAY4olJqVuuuOoKLNk-CEf70um8o5XVQ5c',
-    appId: '1:1072215642725:ios:bb833020b1d7d9888fec8c',
+    appId: '1:1072215642725:ios:33c3589e6e3e2f4f8fec8c',
     messagingSenderId: '1072215642725',
     projectId: 'account-app-396414',
-    storageBucket: 'account-app-396414.appspot.com',
+    storageBucket: 'account-app-396414.firebasestorage.app',
     androidClientId: '1072215642725-ripfnpan3aj5dtn675sl13nt4a2t1bi6.apps.googleusercontent.com',
-    iosClientId: '1072215642725-cu1e7o6oi8mlag05dphsq12knn813dk0.apps.googleusercontent.com',
-    iosBundleId: 'com.example.accountApp',
+    iosClientId: '1072215642725-mprh4lrkfcct4ocbgonlluq3khitqcga.apps.googleusercontent.com',
+    iosBundleId: 'com.esmart.accounting',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyAY4olJqVuuuOoKLNk-CEf70um8o5XVQ5c',
     appId: '1:1072215642725:ios:9d7e83676197f9f18fec8c',

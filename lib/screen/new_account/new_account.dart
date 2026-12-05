@@ -14,6 +14,7 @@ import 'package:account_app/controller/new_account_controller.dart';
 import 'package:account_app/models/customer_account.dart';
 import 'package:account_app/models/customer_model.dart';
 import 'package:account_app/screen/new_account/select_contact_widget.dart';
+import 'package:account_app/utility/curency_format.dart';
 import 'package:account_app/widget/curency_show_widget.dart';
 import 'package:account_app/widget/custom_btns_widges.dart';
 import 'package:account_app/widget/custom_dialog.dart';
@@ -162,16 +163,19 @@ class _NewAccountScreenState extends State<NewAccountScreen> {
                                                     Colors.black,
                                                 onChanged:
                                                     (answer, expression) {
+                                                  final money = GlobalUtitlity
+                                                      .moneyFromCalculator(
+                                                          answer);
                                                   setState(
                                                     () {
                                                       moneyTextController.text =
-                                                          answer;
+                                                          money;
                                                       newAccountController
                                                           .newAccount
                                                           .update(
                                                         'money',
-                                                        (value) => answer,
-                                                        ifAbsent: () => answer,
+                                                        (value) => money,
+                                                        ifAbsent: () => money,
                                                       );
                                                     },
                                                   );
@@ -418,8 +422,8 @@ class _NewAccountScreenState extends State<NewAccountScreen> {
                             padding: const EdgeInsets.only(top: 3),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color:
-                                  MyColors.secondaryTextColor.withOpacity(0.5),
+                              color: MyColors.secondaryTextColor
+                                  .withValues(alpha: 0.5),
                             ),
                             child: ListView.builder(
                               itemCount: customers.length,
@@ -458,7 +462,7 @@ class _NewAccountScreenState extends State<NewAccountScreen> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
                                   color: MyColors.secondaryTextColor
-                                      .withOpacity(0.5),
+                                      .withValues(alpha: 0.5),
                                 ),
                                 child: ListView.builder(
                                   itemCount: details.length,

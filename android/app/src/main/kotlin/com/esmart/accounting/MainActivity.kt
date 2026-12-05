@@ -1,4 +1,4 @@
-package com.example.account_app
+package com.esmart.accounting
 
 import io.flutter.embedding.android.FlutterActivity
 

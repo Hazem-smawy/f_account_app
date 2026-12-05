@@ -48,8 +48,8 @@ class CurencySettingScreen extends StatelessWidget {
                               showCheckboxColumn: true,
                               horizontalMargin: 20,
                               headingRowColor:
-                                  MaterialStateProperty.resolveWith<Color?>(
-                                      (Set<MaterialState> states) {
+                                  WidgetStateProperty.resolveWith<Color?>(
+                                      (Set<WidgetState> states) {
                                 return MyColors.lessBlackColor;
                                 // Use the default value.
                               }),

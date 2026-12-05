@@ -305,7 +305,7 @@ class EditPersonalInfoSheet extends StatelessWidget {
                 PersonalTextFieldWidget(
                   textHint: "الاسم",
                   isNumber: false,
-                  icon: Icons.person_2_outlined,
+                  icon: const FaIconData(Icons.person_2_outlined),
                   placeHolder: personalController.newPersonal['name'] ?? "",
                   action: (p0) {
                     personalController.newPersonal.update(
@@ -319,7 +319,7 @@ class EditPersonalInfoSheet extends StatelessWidget {
                 PersonalTextFieldWidget(
                   textHint: "البريد ألإلكتروني",
                   isNumber: false,
-                  icon: Icons.email_outlined,
+                  icon: const FaIconData(Icons.email_outlined),
                   placeHolder: personalController.newPersonal['email'] ?? "",
                   action: (p0) {
                     personalController.newPersonal.update(
@@ -332,7 +332,7 @@ class EditPersonalInfoSheet extends StatelessWidget {
                 const SizedBox(height: 10),
                 PersonalTextFieldWidget(
                   textHint: "الرقم",
-                  icon: Icons.phone_enabled_outlined,
+                  icon: const FaIconData(Icons.phone_enabled_outlined),
                   isNumber: true,
                   placeHolder: personalController.newPersonal['phone'] ?? "",
                   action: (p0) {
@@ -349,7 +349,7 @@ class EditPersonalInfoSheet extends StatelessWidget {
                 PersonalTextFieldWidget(
                   textHint: "العنوان",
                   isNumber: false,
-                  icon: Icons.location_on_outlined,
+                  icon: const FaIconData(Icons.location_on_outlined),
                   placeHolder: personalController.newPersonal['address'] ?? "",
                   action: (p0) {
                     personalController.newPersonal.update(

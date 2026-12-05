@@ -4,7 +4,6 @@ import 'package:account_app/constant/text_styles.dart';
 import 'package:account_app/models/journal_model.dart';
 import 'package:account_app/utility/curency_format.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart' as date_formater;
 
@@ -23,7 +22,7 @@ class DetailsRowWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(7),
-        color: MyColors.bg.withOpacity(0.5),
+        color: MyColors.bg.withValues(alpha: 0.5),
       ),
       child: Row(
         children: [
@@ -31,14 +30,14 @@ class DetailsRowWidget extends StatelessWidget {
             width: Get.width / 5,
             child: Row(
               children: [
-                FaIcon(
+                Icon(
                   accountMoney < 0
                       ? Icons.keyboard_arrow_down_outlined
                       : Icons.keyboard_arrow_up_outlined,
                   size: 13,
                   color: accountMoney < 0
-                      ? MyColors.creditColor.withOpacity(0.9)
-                      : MyColors.debetColor.withOpacity(0.9),
+                      ? MyColors.creditColor.withValues(alpha: 0.9)
+                      : MyColors.debetColor.withValues(alpha: 0.9),
                 ),
                 SizedBox(
                   width: 3,
@@ -83,8 +82,8 @@ class DetailsRowWidget extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color: journal.credit < journal.debit
-                  ? MyColors.creditColor.withOpacity(0.9)
-                  : MyColors.debetColor.withOpacity(0.9),
+                  ? MyColors.creditColor.withValues(alpha: 0.9)
+                  : MyColors.debetColor.withValues(alpha: 0.9),
             ),
           ),
           SizedBox(

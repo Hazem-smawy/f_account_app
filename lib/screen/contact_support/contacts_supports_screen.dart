@@ -146,7 +146,7 @@ class ContactAndSupportsScreen extends StatelessWidget {
           children: [
             TitleWidget(
               title: 'الهاتف',
-              icon: Icons.phone_enabled_outlined,
+              icon: const FaIconData(Icons.phone_enabled_outlined),
               action: () async {
                 final Uri phoneUri = Uri(
                   scheme: "tel",
@@ -244,7 +244,7 @@ class ContactAndSupportsScreen extends StatelessWidget {
 class TitleWidget extends StatelessWidget {
   final VoidCallback action;
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   const TitleWidget({
     super.key,
     required this.title,

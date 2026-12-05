@@ -6,11 +6,11 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:account_app/constant/colors.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart' as intl;
+import 'package:account_app/utility/curency_format.dart';
 
 class HomeSammaryWidget extends StatelessWidget {
   final CurencyController curencyController = Get.find();
-  final IconData icon;
+  final FaIconData icon;
   final String title;
   final String subTitle;
   final Color color;
@@ -39,12 +39,12 @@ class HomeSammaryWidget extends StatelessWidget {
             Positioned.fill(
                 child: Container(
               alignment: Alignment.bottomLeft,
-              child: FaIcon(
+              child: Icon(
                 color == MyColors.creditColor
                     ? Icons.trending_down
                     : Icons.trending_up,
                 size: 90,
-                color: color.withOpacity(0.08),
+                color: color.withValues(alpha: 0.08),
               ),
             )),
             Column(
@@ -82,8 +82,7 @@ class HomeSammaryWidget extends StatelessWidget {
                     ),
                     FittedBox(
                       child: Text(
-                        intl.NumberFormat.currency(symbol: '', decimalDigits: 1)
-                            .format(double.parse(title)),
+                        GlobalUtitlity.formatNumberString(number: title),
                         style: MyTextStyles.title1,
                       ),
                     ),

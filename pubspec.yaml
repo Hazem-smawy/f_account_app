@@ -23,15 +23,17 @@ dependencies:
   cupertino_icons: ^1.0.2
   
   get: ^4.6.6
-  font_awesome_flutter: any
+  font_awesome_flutter: ^11.0.0
   sqflite: any
   intl: any
   path_provider: any
-  file_picker: any
+  file_picker: ^10.3.10
   
   firebase_core: any
+  cloud_firestore: any
+  shared_preferences: any
 
-  google_sign_in: any
+  google_sign_in: ^6.3.0
   googleapis: 
  
   open_file:
@@ -41,15 +43,18 @@ dependencies:
   path: ^1.8.2
   device_info_plus: ^9.0.3
   
-  flutter_local_notifications: any
+  flutter_local_notifications: ^19.5.0
   pdf: ^3.10.4
+  # image 4.11.0 needs a newer archive than pdf 3.12 allows.
+  image: ">=4.1.0 <4.11.0"
   image_picker: ^1.0.4
   background_fetch: any
   share_plus: ^7.1.0
   timezone: any
   url_launcher: any
-  flutter_native_contact_picker: ^0.0.4
+  flutter_native_contact_picker: 0.0.4
   flutter_awesome_calculator: ^1.0.0+1
+  http: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -63,10 +68,10 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
  
-  background_color: "#ffffff"
+  background_color: "#2D9E5B"
   image_path: "assets/images/logo.png"
 
-  adaptive_icon_background: "#ffffff"
+  adaptive_icon_background: "#2D9E5B"
   adaptive_icon_foreground: "assets/images/logo.png"
 
  

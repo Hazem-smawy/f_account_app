@@ -231,7 +231,7 @@ class ShowFileItemWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: MyColors.bg.withOpacity(0.5),
+                  color: MyColors.bg.withValues(alpha: 0.5),
                 ),
                 child: const FaIcon(
                   FontAwesomeIcons.trash,

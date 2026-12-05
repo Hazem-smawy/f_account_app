@@ -61,7 +61,7 @@ class NoPersonalInfoWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                    color: MyColors.secondaryTextColor.withOpacity(0.7)),
+                    color: MyColors.secondaryTextColor.withValues(alpha: 0.7)),
               ),
               child: Text(
                 "إضافة",

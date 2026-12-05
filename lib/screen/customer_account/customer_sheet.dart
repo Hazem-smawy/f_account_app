@@ -89,7 +89,7 @@ class _CustomerAccountDetailsSheetState
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      color: MyColors.debetColor.withOpacity(0.09)),
+                      color: MyColors.debetColor.withValues(alpha: 0.09)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -122,7 +122,7 @@ class _CustomerAccountDetailsSheetState
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      color: MyColors.creditColor.withOpacity(0.09)),
+                      color: MyColors.creditColor.withValues(alpha: 0.09)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -220,10 +220,10 @@ class _CustomerAccountDetailsSheetState
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    color: Colors.red.withOpacity(0.1),
+                    color: Colors.red.withValues(alpha: 0.1),
                   ),
                   child: const Center(
-                    child: FaIcon(
+                    child: Icon(
                       Icons.highlight_remove_rounded,
                       color: Colors.red,
                       size: 20,
@@ -245,7 +245,7 @@ class _CustomerAccountDetailsSheetState
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        color: MyColors.primaryColor.withOpacity(0.9)),
+                        color: MyColors.primaryColor.withValues(alpha: 0.9)),
                     child: Text(
                       "حفظ",
                       style: MyTextStyles.title2.copyWith(
@@ -269,7 +269,7 @@ class _CustomerAccountDetailsSheetState
 class SheetItem extends StatelessWidget {
   final String label;
   final String value;
-  final IconData icon;
+  final FaIconData icon;
   const SheetItem({
     required this.label,
     required this.value,

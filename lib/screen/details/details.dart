@@ -240,7 +240,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                             width: Get.width - 25,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(15),
-                              color: MyColors.bg.withOpacity(0.7),
+                              color: MyColors.bg.withValues(alpha: 0.7),
                             ),
                             child: const Center(
                               child: CircularProgressIndicator(
@@ -339,7 +339,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       child: Container(
                         color: MyColors.bg,
                         padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: const FaIcon(
+                        child: const Icon(
                           Icons.share,
                           size: 20,
                           color: MyColors.lessBlackColor,

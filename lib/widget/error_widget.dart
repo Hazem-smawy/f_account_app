@@ -15,7 +15,7 @@ class ErrorShowWidget extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: Colors.red.withOpacity(0.08),
+        color: Colors.red.withValues(alpha: 0.08),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -32,7 +32,7 @@ class ErrorShowWidget extends StatelessWidget {
           FaIcon(
             FontAwesomeIcons.triangleExclamation,
             size: 15,
-            color: Colors.red.withOpacity(0.7),
+            color: Colors.red.withValues(alpha: 0.7),
           ),
           const SizedBox(width: 15),
         ],

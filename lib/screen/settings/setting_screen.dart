@@ -244,7 +244,7 @@ class SettingScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: MyColors.secondaryTextColor
-                                    .withOpacity(0.2),
+                                    .withValues(alpha: 0.2),
                               ),
                             ),
                             child: Column(
@@ -268,7 +268,7 @@ class SettingScreen extends StatelessWidget {
                                     Flexible(
                                       child: CustomBtnWidget(
                                         color: MyColors.blackColor
-                                            .withOpacity(0.5),
+                                            .withValues(alpha: 0.5),
                                         action: () {
                                           personalController
                                               .updateIsPersonal(true);
@@ -282,7 +282,7 @@ class SettingScreen extends StatelessWidget {
                                     Flexible(
                                       child: CustomBtnWidget(
                                         color: MyColors.lessBlackColor
-                                            .withOpacity(0.7),
+                                            .withValues(alpha: 0.7),
                                         action: () {
                                           personalController
                                               .updateIsPersonal(false);
@@ -541,7 +541,7 @@ class SettingScreen extends StatelessWidget {
 
 class SettingItemWidget extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback? onPress;
   const SettingItemWidget({
     Key? key,
@@ -563,7 +563,7 @@ class SettingItemWidget extends StatelessWidget {
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            color: MyColors.containerColor.withOpacity(0.3),
+            color: MyColors.containerColor.withValues(alpha: 0.3),
           ),
           child: Row(children: [
             const SizedBox(width: 5),
@@ -592,7 +592,7 @@ class SettingItemWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 //borderRadius: BorderRadius.circular(10),
-                color: MyColors.lessBlackColor.withOpacity(0.8),
+                color: MyColors.lessBlackColor.withValues(alpha: 0.8),
               ),
               child: Center(
                 child: FaIcon(

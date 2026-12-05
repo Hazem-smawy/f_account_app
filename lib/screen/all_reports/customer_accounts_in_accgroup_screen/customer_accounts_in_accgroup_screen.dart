@@ -177,7 +177,7 @@ class ReportAccGroupFilterWidget extends StatelessWidget {
         // margin: const EdgeInsets.only(top: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(9),
-          color: MyColors.bg.withOpacity(0.7),
+          color: MyColors.bg.withValues(alpha: 0.7),
         ),
         child: SingleChildScrollView(
           reverse: true,

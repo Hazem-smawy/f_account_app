@@ -7,7 +7,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class PersonalTextFieldWidget extends StatelessWidget {
   final String textHint;
-  final IconData icon;
+  final FaIconData icon;
   final bool isNumber;
   final Function(String)? action;
   final String? placeHolder;

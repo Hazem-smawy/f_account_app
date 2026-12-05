@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:account_app/controller/copy_controller.dart';
 import 'package:account_app/models/sitting_model.dart';
+import 'package:account_app/service/auto_backup_service.dart';
 import 'package:account_app/service/database/sitting_data.dart';
 import 'package:background_fetch/background_fetch.dart';
 import 'package:get/get.dart';
@@ -64,6 +65,7 @@ class SittingController extends GetxController {
     await updateSitting(toggleAsyncGoogleDrive.value, every.value);
 
     if (isOn) {
+      AutoBackupService.requestNotificationPermission();
       BackgroundFetch.start().then((int status) {}).catchError((e) {
         CustomDialog.customSnackBar("حدث خطأ", SnackPosition.BOTTOM, false);
       });

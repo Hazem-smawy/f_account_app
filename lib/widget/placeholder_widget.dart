@@ -1,13 +1,60 @@
 import 'package:account_app/constant/colors.dart';
 import 'package:account_app/constant/text_styles.dart';
+import 'package:account_app/controller/acc_curency_controller.dart';
+import 'package:account_app/controller/accgroup_controller.dart';
 import 'package:account_app/controller/curency_controller.dart';
+import 'package:account_app/controller/home_controller.dart';
+import 'package:account_app/screen/new_account/new_account.dart';
 import 'package:account_app/screen/settings/curency_setting.dart';
+import 'package:account_app/widget/custom_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
 class PlaceHolderWidget extends StatelessWidget {
   PlaceHolderWidget({super.key});
   final CurencyController curencyController = Get.find();
+  final AccGroupController accGroupController = Get.find();
+  final AccGroupCurencyController accGroupCurencyController = Get.find();
+  final HomeController homeController = Get.find();
+
+  void _openNewAccountSheet() {
+    if (accGroupController.allAccGroups.isEmpty ||
+        curencyController.allCurency.isEmpty ||
+        accGroupCurencyController.allAccgroupsAndCurency.isEmpty) {
+      return;
+    }
+
+    final pageIndex = accGroupCurencyController.pageViewCount.value.clamp(
+      0,
+      accGroupCurencyController.allAccgroupsAndCurency.length - 1,
+    );
+    final currentPair =
+        accGroupCurencyController.allAccgroupsAndCurency[pageIndex];
+    final accGroup = accGroupController.allAccGroups.firstWhereOrNull(
+      (element) => element.id == currentPair.accGroupId,
+    );
+
+    if (accGroup == null || accGroup.status != true) {
+      CustomDialog.customSnackBar(
+        "هذا التصنيف موقف",
+        SnackPosition.BOTTOM,
+        true,
+      );
+      return;
+    }
+
+    Get.bottomSheet(
+      NewAccountScreen(
+        accGroupId: currentPair.accGroupId,
+        curencyId: currentPair.curencyId,
+      ),
+      isScrollControlled: true,
+    ).then((_) async {
+      await homeController.getCustomerAccountsFromCurencyAndAccGroupIds();
+      await accGroupCurencyController.getAllAccGroupAndCurency();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +72,6 @@ class PlaceHolderWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  //color: MyColors.bg.withOpacity(0.5),
                 ),
                 child: Column(
                   children: [
@@ -79,7 +125,6 @@ class PlaceHolderWidget extends StatelessWidget {
                   left: 20,
                 ),
                 width: double.infinity,
-                //constraints: BoxConstraints(maxHeight: Get.height / 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -111,7 +156,42 @@ class PlaceHolderWidget extends StatelessWidget {
                           fontWeight: FontWeight.normal,
                           color: MyColors.lessBlackColor,
                         ),
-                      )
+                      ),
+                      const SizedBox(
+                        height: 24,
+                      ),
+                      ElevatedButton.icon(
+                        onPressed: _openNewAccountSheet,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: MyColors.primaryColor,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shadowColor: Colors.transparent,
+                          side: BorderSide.none,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 28,
+                            vertical: 14,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        icon: const FaIcon(
+                          FontAwesomeIcons.plus,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                        label: Text(
+                          "إضافة سجل جديد",
+                          style: MyTextStyles.title2.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 24,
+                      ),
                     ],
                   ),
                 ),
